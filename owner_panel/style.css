@@ -1,0 +1,104 @@
+:root {
+	--primary: #7380ec;
+	--glass-bg: rgba(255, 255, 255, 0.45);
+	--glass-border: rgba(255, 255, 255, 0.18);
+	--glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+	--glass-blur: blur(12px);
+	--background: #f6f6f9;
+}
+
+body.theme-blue {
+	--primary: #1976D2;
+}
+
+body.theme-purple {
+	--primary: #673AB7;
+}
+
+body.theme-green {
+	--primary: #2E7D32;
+}
+
+body.theme-orange {
+	--primary: #EF6C00;
+}
+
+body.theme-pink {
+	--primary: #C2185B;
+}
+
+body.theme-dark {
+	--primary: #2c3e50;
+}
+
+body.dark {
+	--background: #000000;
+	--glass-bg: rgba(10, 10, 10, 0.8);
+	--glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode specific overrides */
+body.dark .navbar {
+	background-color: #000000 !important;
+	border-bottom: 1px solid #1a1a1a;
+}
+
+body.dark .card {
+	background: rgba(20, 20, 20, 0.9) !important;
+	border: 1px solid #1a1a1a !important;
+}
+
+body.dark footer {
+	background-color: #000000 !important;
+	border-top: 1px solid #1a1a1a;
+}
+
+
+body {
+	background-color: var(--background);
+	transition: all 0.3s ease;
+}
+
+.main {
+	margin-top: 5%;
+	justify-content: center;
+	display: flex;
+	flex-direction: row;
+}
+
+@media (max-width: 700px) {
+	.main {
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+}
+
+.card {
+	background: var(--glass-bg) !important;
+	backdrop-filter: var(--glass-blur);
+	border: 1px solid var(--glass-border) !important;
+	box-shadow: var(--glass-shadow);
+	border-radius: 1.5rem !important;
+	overflow: hidden;
+}
+
+.card-img-top {
+	padding: 1rem;
+	height: 15rem;
+	object-fit: contain;
+}
+
+.card1,
+.card2 {
+	margin: 1rem;
+}
+
+.btn-primary {
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
+}
+
+footer {
+	margin-top: 3%;
+}

@@ -1,0 +1,636 @@
+/* Google Font Link */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('images/zambian_students_bg.png') no-repeat center center fixed;
+  background-size: cover;
+  padding: 30px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  /* Slightly darker overlay for better contrast */
+  z-index: 0;
+  backdrop-filter: blur(3px);
+  /* Subtle blur on the background */
+}
+
+.container {
+  position: relative;
+  max-width: 850px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  /* Glass effect base */
+  padding: 40px 30px;
+  /* Adjusted padding */
+  box-shadow: none;
+  /* Removed edge lighting */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 25px;
+  overflow: hidden;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container .cover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 50%;
+  z-index: 98;
+  transition: all 1s ease;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  display: none;
+  /* Hiding the flip cover for a cleaner, modern look on this specific design iteration if desired, or we can keep it. Let's keep the structure but style the form content better. Actually, the user wants "improve", let's keep the flip if it works, but usually glassmorphism works best with a single unified card or clearly defined sections. Let's keep the flip logic but make the container look unified. */
+}
+
+/* Re-enabling cover for the flip effect if it was used, but the previous design had it. Let's stick to the single form look for registration/login if they are separate pages now. Wait, login.php has the flip structure? Let's check login.php. 
+   Login.php has <div class="cover">. 
+   Register.php does NOT have <div class="cover">.
+   So we need to support both.
+*/
+.container .cover {
+  display: block;
+  /* Restore display */
+}
+
+
+.container #flip:checked~.cover {
+  transform: rotateY(-180deg);
+}
+
+.container .cover .front,
+.container .cover .back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.cover .back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.container .cover::before,
+.container .cover::after {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 12;
+  border-radius: 0 25px 25px 0;
+}
+
+.container .cover::after {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  border-radius: 25px 0 0 25px;
+}
+
+.container .cover img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: 10;
+  border-radius: 0 25px 25px 0;
+}
+
+.container .cover .text {
+  position: absolute;
+  z-index: 130;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover .text .text-1,
+.cover .text .text-2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cover .text .text-2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.container .forms {
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  /* Transparent for glass effect */
+}
+
+.container .form-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-content .login-form,
+.form-content .signup-form {
+  width: calc(100% / 2 - 25px);
+}
+
+/* Adjust width for registration page which doesn't have the flip cover */
+.register-form {
+  width: 100% !important;
+}
+
+.forms .form-content .title {
+  position: relative;
+  font-size: 28px;
+  /* Larger title */
+  font-weight: 600;
+  color: #fff;
+  /* White text for glass dark mode feel or dark if background is light. Let's go with White text on the Glass */
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.forms .form-content .title:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 3px;
+  width: 30px;
+  background: #007bff;
+  /* Vibrant blue */
+  border-radius: 5px;
+}
+
+.forms .form-content .input-boxes {
+  margin-top: 20px;
+}
+
+.forms .form-content .input-box {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  margin: 15px 0;
+  position: relative;
+}
+
+.form-content .input-box input,
+.form-content .input-box select {
+  height: 100%;
+  width: 100%;
+  outline: none;
+  border: none;
+  padding: 0 30px 0 45px;
+  /* Added padding for icon */
+  font-size: 16px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.9);
+  /* Semi-transparent white input */
+  border-radius: 50px;
+  /* Rounded inputs */
+  transition: all 0.3s ease;
+  color: #333;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-content .input-box input:focus,
+.form-content .input-box select:focus {
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.form-content .input-box i {
+  position: absolute;
+  left: 15px;
+  color: #007bff;
+  font-size: 18px;
+  z-index: 10;
+}
+
+.forms .form-content .text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #eee;
+  /* Lighter text for contrast on glass */
+}
+
+.forms .form-content .text a {
+  text-decoration: none;
+  color: #4facfe;
+  /* Bright blue link */
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.forms .form-content .text a:hover {
+  text-decoration: underline;
+  color: #00f2fe;
+}
+
+.forms .form-content .button {
+  color: #fff;
+  margin-top: 30px;
+}
+
+.forms .form-content .button button {
+  color: #fff;
+  background: linear-gradient(135deg, #007bff 0%, #00c6ff 100%);
+  /* Gradient button */
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 12px;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: none;
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.forms .form-content .button button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+}
+
+.forms .form-content label {
+  color: #eee;
+  cursor: pointer;
+}
+
+.forms .form-content label:hover {
+  text-decoration: underline;
+}
+
+.forms .form-content .login-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #fff;
+}
+
+.container #flip {
+  display: none;
+}
+
+@media (max-width: 730px) {
+  .container .cover {
+    display: none;
+  }
+
+  .form-content .login-form {
+    width: 100%;
+  }
+}
+
+.alert-box {
+  display: none;
+}
+
+#forgotPassword-form {
+  display: none;
+}
+
+a {
+  cursor: pointer;
+}
+
+#togglePassword {
+  position: absolute;
+  right: 15px;
+  left: auto !important;
+  /* Override left positioning for eye icon */
+  font-size: 18px;
+  color: #666;
+  cursor: pointer;
+}
+
+/* Specific fix for select dropdown in registration */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+
+
+
+.container {
+  position: relative;
+  max-width: 850px;
+  width: 100%;
+  background: #fff;
+  padding: 130px 30px;
+  box-shadow:
+    0px 0px 30px rgba(0, 123, 255, 0.8),
+    0px 0px 60px rgba(0, 123, 255, 0.6),
+    0px 0px 90px rgba(0, 123, 255, 0.4),
+    inset 0px 0px 20px rgba(0, 123, 255, 0.1);
+  perspective: 2700px;
+  border-radius: 25px;
+  overflow: hidden;
+  z-index: 1;
+  border: 2px solid rgba(0, 123, 255, 0.3);
+}
+
+.container .cover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 50%;
+  z-index: 98;
+  transition: all 1s ease;
+  transform-origin: left;
+  transform-style: preserve-3d;
+}
+
+.container #flip:checked~.cover {
+  transform: rotateY(-180deg);
+}
+
+.container .cover .front,
+.container .cover .back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.cover .back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.container .cover::before,
+.container .cover::after {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: hsl(240, 1%, 14%);
+  opacity: 0.3;
+  z-index: 12;
+}
+
+.container .cover::after {
+  opacity: 0.3;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.container .cover img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: 10;
+}
+
+.container .cover .text {
+  position: absolute;
+  z-index: 130;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container .cover .text a {
+  background-color: #162938;
+}
+
+.forms form .text a {
+  color: #162938;
+}
+
+.cover .text .text-1,
+.cover .text .text-2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.cover .text .text-2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.container .forms {
+  height: 100%;
+  width: 100%;
+  background: #fff;
+}
+
+.container .form-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-content .login-form,
+.form-content .signup-form {
+  width: calc(100% / 2 - 25px);
+}
+
+.forms .form-content .title {
+  position: relative;
+  font-size: 24px;
+  font-weight: 500;
+  color: #333;
+}
+
+.forms .form-content .title:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 25px;
+  background: #162938;
+}
+
+.forms .signup-form .title:before {
+  width: 20px;
+}
+
+.forms .form-content .input-boxes {
+  margin-top: 10px;
+}
+
+.forms .form-content .input-box {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  margin: 10px 0;
+  position: relative;
+}
+
+.form-content .input-box input {
+  height: 100%;
+  width: 100%;
+  outline: none;
+  border: none;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.form-content .input-box input:focus,
+.form-content .input-box input:valid {
+  border-color: #162938;
+}
+
+.form-content .input-box i {
+  position: absolute;
+  color: #162938;
+  font-size: 17px;
+}
+
+.forms .form-content .text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.forms .form-content .text a {
+  text-decoration: none;
+}
+
+.forms .form-content .text a:hover {
+  text-decoration: underline;
+}
+
+.forms .form-content .button {
+  color: #fff;
+  margin-top: 40px;
+}
+
+.forms .form-content .button button {
+  color: #fff;
+  background: #162938;
+  font-size: 18px;
+  border-radius: 6px;
+  padding: 12px;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.forms .form-content .button button:disabled {
+  color: #fff;
+  background: #162938 !important;
+  font-size: 18px;
+  border-radius: 6px;
+  padding: 12px;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.forms .form-content .button button:hover {
+  background: #162938;
+}
+
+.forms .form-content label {
+  color: #162938;
+  cursor: pointer;
+}
+
+.forms .form-content label:hover {
+  text-decoration: underline;
+}
+
+.forms .form-content .login-text {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.container #flip {
+  display: none;
+}
+
+@media (max-width: 730px) {
+  .container .cover {
+    display: none;
+  }
+
+  .form-content .login-form {
+    width: 100%;
+  }
+
+}
+
+.alert-box {
+  display: none;
+}
+
+#forgotPassword-form {
+  display: none;
+}
+
+a {
+  cursor: pointer;
+}
+
+#togglePassword {
+  position: absolute;
+  right: 0;
+  font-size: 18px;
+  margin-bottom: 5px;
+}

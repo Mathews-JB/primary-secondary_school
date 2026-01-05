@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Palette Test</title>
+    <style>
+        body {
+            padding: 40px;
+            font-family: Arial, sans-serif;
+        }
+
+        .test-box {
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #ccc;
+        }
+
+        .palette-swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .palette-swatch:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .theme-blue {
+            background-color: #1976D2 !important;
+        }
+
+        .theme-purple {
+            background-color: #673AB7 !important;
+        }
+
+        .theme-green {
+            background-color: #2E7D32 !important;
+        }
+
+        .theme-orange {
+            background-color: #EF6C00 !important;
+        }
+
+        .theme-pink {
+            background-color: #C2185B !important;
+        }
+
+        .theme-dark {
+            background-color: #2c3e50 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Color Palette Test</h1>
+
+    <div class="test-box">
+        <h3>Click on a color to test:</h3>
+        <div class="palette-swatch theme-blue" onclick="testPalette('theme-blue')" title="Blue"></div>
+        <div class="palette-swatch theme-purple" onclick="testPalette('theme-purple')" title="Purple"></div>
+        <div class="palette-swatch theme-green" onclick="testPalette('theme-green')" title="Green"></div>
+        <div class="palette-swatch theme-orange" onclick="testPalette('theme-orange')" title="Orange"></div>
+        <div class="palette-swatch theme-pink" onclick="testPalette('theme-pink')" title="Pink"></div>
+        <div class="palette-swatch theme-dark" onclick="testPalette('theme-dark')" title="Deep Dark"></div>
+    </div>
+
+    <div class="test-box">
+        <h3>Console Output:</h3>
+        <div id="console" style="background: #f5f5f5; padding: 10px; min-height: 100px; font-family: monospace;"></div>
+    </div>
+
+    <script>
+        function log(message) {
+            const console = document.getElementById('console');
+            console.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+        }
+
+        function testPalette(palette) {
+            log('Testing palette: ' + palette);
+
+            let formData = new FormData();
+            formData.append('palette', palette);
+
+            fetch('assets/paletteSet.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.text())
+                .then(data => {
+                    log('Server response: ' + data);
+                    if (data.trim() === 'success') {
+                        log('✓ Success! Palette updated to: ' + palette);
+                        document.body.style.borderTop = '5px solid ' + getComputedStyle(document.querySelector('.theme-' + palette.replace('theme-', ''))).backgroundColor;
+                    } else {
+                        log('✗ Error: ' + data);
+                    }
+                })
+                .catch(error => {
+                    log('✗ Network error: ' + error);
+                });
+        }
+
+        log('Test page loaded. Click a color swatch to test.');
+    </script>
+</body>
+
+</html>
